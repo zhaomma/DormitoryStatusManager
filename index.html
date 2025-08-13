@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宿舍状态编辑</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>宿舍状态编辑</h1>
+        </header>
+        <main>
+            <div class="navigation-bar" style="display: flex; justify-content: center; gap: 10px; margin: 15px 0; align-items: center;">
+                <select id="floor-select" class="btn" style="height: 40px; line-height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #ccc;">
+                    <!-- 楼层选项将通过JavaScript动态生成 -->
+                </select>
+                <button id="building-7" class="btn" style="height: 40px; line-height: 40px; text-align: center; box-sizing: border-box; padding: 0 15px; border: 1px solid #ccc;">7#楼</button>
+                <button id="building-8" class="btn" style="height: 40px; line-height: 40px; text-align: center; box-sizing: border-box; padding: 0 15px; border: 1px solid #ccc;">8#楼</button>
+                <button id="building-overview-btn" class="btn" style="height: 40px; line-height: 40px; text-align: center; box-sizing: border-box; padding: 0 15px; border: 1px solid #ccc; min-width: 90px;">整栋状态</button>
+            </div>
+
+            <div class="status-legend">
+                <div class="legend-item">
+                    <div class="legend-color room-available"></div>
+                    <span>备置</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color room-occupied"></div>
+                    <span>租住</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color room-maintenance"></div>
+                    <span>使用</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color room-empty"></div>
+                    <span>客房</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color room-elevator"></div>
+                    <span>电梯</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color room-stairs"></div>
+                    <span>楼梯</span>
+                </div>
+            </div>
+
+            <div id="floor-plan" class="floor-plan">
+                <!-- 楼层平面图将通过JavaScript动态生成 -->
+            </div>
+
+            <div class="export-import">
+                <button id="export-btn" class="btn">导出数据</button>
+                <button id="import-btn" class="btn">导入数据</button>
+                <button id="export-excel-btn" class="btn">导出Excel</button>
+                <input type="file" id="import-file" style="display: none;" accept=".json">
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2023 宿舍楼管理系统</p>
+        </footer>
+    </div>
+
+    <!-- 房间编辑模态框 -->
+    <div id="room-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-modal">&times;</span>
+            <h2>编辑房间信息</h2>
+            <div class="form-group">
+                <label for="room-id">房间号:</label>
+                <input type="text" id="room-id" readonly>
+            </div>
+            <div class="form-group">
+                <label for="room-status">状态:</label>
+                <select id="room-status">
+                    <option value="available">备置</option>
+                    <option value="occupied">租住</option>
+                    <option value="maintenance">使用</option>
+                    <option value="empty">客房</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="remark">备注:</label>
+                <input type="text" id="remark" placeholder="输入备注信息" maxlength="50">
+            </div>
+            <button id="save-room-btn" class="btn">保存</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+    // 优化从localStorage加载选中的建筑物和楼层的逻辑
+    function applySelectedFloor() {
+        const selectedBuilding = localStorage.getItem('selectedBuilding');
+        const selectedFloor = localStorage.getItem('selectedFloor');
+
+        if (selectedBuilding && selectedFloor && window.app && window.app.dormitoryManager) {
+            window.app.dormitoryManager.currentBuilding = selectedBuilding;
+            window.app.dormitoryManager.currentFloor = selectedFloor;
+            window.app.updateFloorSelect();
+            window.app.renderFloorPlan();
+
+            // 清除localStorage中的选中状态
+            localStorage.removeItem('selectedBuilding');
+            localStorage.removeItem('selectedFloor');
+            return true;
+        }
+        return false;
+    }
+
+    // 尝试立即应用选中的楼层，如果失败则定期重试
+    document.addEventListener('DOMContentLoaded', () => {
+        // 立即尝试应用
+        if (!applySelectedFloor()) {
+            // 如果失败，设置定时器定期重试，直到应用成功或达到最大尝试次数
+            let attempts = 0;
+            const maxAttempts = 10;
+            const interval = setInterval(() => {
+                attempts++;
+                if (applySelectedFloor() || attempts >= maxAttempts) {
+                    clearInterval(interval);
+                }
+            }, 100);
+        }
+
+        // 绑定整栋楼概览按钮事件
+        document.getElementById('building-overview-btn').addEventListener('click', () => {
+            window.location.href = 'building-overview.html';
+        });
+    });
+</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>清除宿舍数据</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        .btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .btn-danger {
+            background-color: #f44336;
+        }
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+        .status-message {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>清除宿舍信息</h1>
+        <p>此页面可帮助您清除存储在本地的宿舍房间信息和设置。</p>
+        
+        <button id="clear-all" class="btn btn-danger">清除所有本地数据</button>
+        
+        <div id="status" class="status-message"></div>
+        
+        <p style="margin-top: 30px;">
+            <a href="building-overview.html">返回宿舍概览</a>
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('clear-all').addEventListener('click', function() {
+            if (confirm('确定要清除所有本地数据吗？此操作不可撤销！')) {
+                localStorage.removeItem('dormitoryData');
+                localStorage.removeItem('selectedBuilding');
+                localStorage.removeItem('selectedFloor');
+                showStatus('所有本地数据已成功清除！', 'success');
+            }
+        });
+
+
+
+        function showStatus(message, type) {
+            const statusElement = document.getElementById('status');
+            statusElement.textContent = message;
+            statusElement.className = 'status-message ' + type;
+            statusElement.style.display = 'block';
+
+            // 3秒后隐藏消息
+            setTimeout(function() {
+                statusElement.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

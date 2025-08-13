@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宿舍楼整栋状态概览</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .building-overview {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 30px;
+            width: fit-content;
+            min-width: 100%;
+        }
+
+        .floor-overview {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            height: 60px;
+            width: 100%;
+            min-width: 800px; /* 设置最小宽度确保不随窗口变化 */
+        }
+
+        .floor-header {
+            width: 100px; /* 减小宽度 */
+            flex-shrink: 0;
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .floor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); /* 自动填充 */
+            gap: 5px;
+            margin: 0 15px;
+            width: auto;
+        }
+
+        .room-cell {
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .room-cell:hover {
+            transform: scale(1.1);
+        }
+
+        .room-elevator {
+            background-color: #95a5a6;
+            border: 1px dashed #7f8c8d;
+        }
+
+        .view-details-btn {
+            padding: 5px 10px;
+            font-size: 0.9rem;
+            height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>宿舍楼整栋状态概览</h1>
+        </header>
+        <main>
+            <div class="building-selection">
+                <button id="building-7" class="btn">7#楼</button>
+                <button id="building-8" class="btn">8#楼</button>
+            </div>
+
+            <div class="building-stats" style="margin: 10px 0 20px 0; padding: 8px 15px; border: 1px solid #ddd; border-radius: 8px; background-color: #f5f5f5;"><style>h3 { margin-top: 5px; margin-bottom: 10px; }</style>
+                <h3>整栋楼状态统计</h3>
+                <div id="building-stats-details" style="display: flex; gap: 20px;">
+                    <!-- 统计数据将通过JavaScript动态生成 -->
+                </div>
+            </div>
+
+            <div id="building-overview" class="building-overview">
+                <!-- 整栋楼概览将通过JavaScript动态生成 -->
+            </div>
+
+            <div class="action-buttons" style="display: flex; justify-content: center; margin-top: 30px;">
+                <button id="back-to-detail" class="btn">返回楼层详情</button>
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2023 宿舍楼管理系统</p>
+        </footer>
+    </div>
+
+    <script src="building-overview.js"></script>
+</body>
+</html>
